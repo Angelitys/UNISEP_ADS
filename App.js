@@ -1,34 +1,26 @@
-import { NavigationContainer } from "@react-navigation/native"
-import { createNativeStackNavigator } from "@react-navigation/native-stack"
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import Login from "./screens/login"
-import { Perfil } from "./screens/perfil";
+import Perfil from "./screens/perfil";
 
 const Stack = createNativeStackNavigator();
 
-export default function App(){
-   return (
+export default function App() {
+  return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Perfil">
+      <Stack.Navigator initialRouteName="login">
         <Stack.Screen
-          name="Login"
+          name="login"
           component={Login}
-          options={{ headerShown : false}}
-          />
-
-          <Stack.Screen
-          name="Perfil"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="perfil"
           component={Perfil}
-          options={{ headerShown : false}}
-          />
-
+          options={{ headerShown: false }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
-
-      
-
-
-
-
-  );
+  )
 }

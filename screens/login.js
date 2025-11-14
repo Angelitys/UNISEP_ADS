@@ -1,82 +1,88 @@
 import {
-  Alert,
-  Image,
   StyleSheet,
+  View,
+  Image,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
-} from "react-native";
-
-import { useState } from "react";
+  Alert
+} from 'react-native';
 import logo from "../assets/logo.png";
+import { useState } from 'react';
 
-export default function Login() {
-  const [usuario, setUsuario] = useState("");
-  const [senha, setSenha] = useState("");
-  const [erroMessage, setErroMessage] = useState("");
+export default function Login( {navigation} ) {
+
+  const [user, setUser] = useState();
+  const [password, setPassword] = useState();
+  const [errorMessage, setErrorMessage] = useState();
 
   const validate = () => {
-    if (String(usuario).length < 11) {
-      setErroMessage("Usuario Invalido");
-    } else if (String(senha).length > 6) {
-      setErroMessage("Senha Invalido");
+
+    if (String(user).length < 11) {
+      setErrorMessage('Usuário inválido!');
+    } else if (String(password).length < 6) {
+      setErrorMessage('Senha inválida!');
     } else {
-      Alert.alert("Login realizado com sucesso!");
+      //Alert.alert('Login', 'Login realizado com sucesso! 👍');
+      navigation.navigate('perfil');
     }
-  };
+  }
 
   const handlerUser = (value) => {
-    setUsuario(value);
-    setErroMessage("");
-  };
+    setUser(value);
+    setErrorMessage('');
+  }
 
-  const handlerSenha = (value) => {
-    setSenha(value);
-    setErroMessage("");
-  };
+  const handlerPassword = (value)=>{
+    setPassword(value);
+    setErrorMessage('');
+  }
 
   return (
     <View style={styles.container}>
       <View style={styles.card}>
-        <Image source={logo} style={styles.logo} />
-        <Text style={styles.title}> Bien Venido</Text>
+        <Image
+          source={logo}
+          style={styles.logo}
+        />
 
-        <Text style={styles.error}>Informe o Usuario</Text>
+        <Text style={styles.title}>Seja bem-vindo</Text>
 
-        {String(erroMessage).length > 0 ? (
-          <Text style={styles.error}>{erroMessage}</Text>
-        ) : null}
+        {String(errorMessage).length > 0 ? <Text style={styles.error}>{errorMessage}</Text> : null}
 
         <TextInput
-          placeholder="Usuario"
-          keyboardType="numeric"
+          placeholder='Usuário'
+          keyboardType='numeric'
           placeholderTextColor="#9aa0a6"
           style={styles.input}
-          onChangeText={(value) => handlerUser(value)}
-          value={usuario}
+          value={user}
+          onChangeText={(value)=>{handlerUser(value)}}
         />
         <TextInput
-          placeholder="Senha"
-          style={styles.input}
-          secureTextEntry={true}
+          placeholder='Senha'
+          secureTextEntry
           placeholderTextColor="#9aa0a6"
+          style={styles.input}
+          value={password}
+          onChangeText={(value)=>{handlerPassword(value)}}
         />
-        <TouchableOpacity style={styles.Button} onPress={validate}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={validate}
+        >
           <Text style={styles.buttonText}>Entrar</Text>
         </TouchableOpacity>
 
         <View style={styles.rowBetween}>
           <TouchableOpacity>
-            <Text style={styles.link}>Esqueci o Usuario</Text>
+            <Text style={styles.link}>Esqueci o usuário</Text>
           </TouchableOpacity>
-
-          <Text style={styles.dividerText}>ou </Text>
-
+          <Text style={styles.dividerText}>ou</Text>
           <TouchableOpacity>
-            <Text style={styles.link}>Esqueci a senha </Text>
+            <Text style={styles.link}>Esqueci a senha</Text>
           </TouchableOpacity>
         </View>
+
       </View>
     </View>
   );
@@ -85,73 +91,71 @@ export default function Login() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f4f6f8",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#f4f6f8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20
   },
   card: {
-    width: "100%",
-    maxHeight: 420,
-    backgroundColor: "#f8f8f8",
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: '#fff',
     borderRadius: 14,
     padding: 24,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 10,
-    elevation: 5,
+    elevation: 6
   },
   logo: {
     width: 210,
     height: 80,
-    alignSelf: "center",
+    alignSelf: 'center'
   },
   title: {
-    marginTop: 12,
     fontSize: 15,
-    color: "#6b7280",
-    textAlign: "center",
-    fontWeight: "600",
-    marginBottom: 12,
+    color: '#6b7280',
+    textAlign: 'center',
+    fontWeight: '600',
+    marginTop: 12,
+    marginBottom: 12
   },
   input: {
     height: 46,
-    borderColor: "#d1d5db",
     borderWidth: 1,
     borderRadius: 10,
     paddingHorizontal: 12,
     marginBottom: 10,
-    fontSize: 15,
+    fontSize: 15
   },
-  Button: {
-    backgroundColor: "#2c3b48",
+  button: {
     height: 46,
+    backgroundColor: '#2c3b48',
     borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 6
   },
   buttonText: {
-    color: "#ffffff",
-    fontSize: 15,
-    fontWeight: "600",
+    color: '#fff',
+    fontWeight: '600'
   },
   rowBetween: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginTop: 16,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 25
   },
   link: {
-    color: "#c8003c",
-    fontSize: 14,
+    color: '#c8003c',
+    fontSize: 14
   },
   dividerText: {
     marginHorizontal: 10,
-    color: "#9aa0",
-    fontSize: 14,
+    color: '#9aa0a6'
   },
   error: {
-    color: "#c8003c",
-    textAlign: "center",
-    marginBottom: 8,
-  },
+    color: '#c8003c',
+    textAlign: 'center',
+    marginBottom: 8
+  }
 });
